@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VALORANT</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #0f1923;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            color: #fff;
+        }
+
+        /* Futuristic Grid Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(90deg, rgba(255, 70, 85, 0.03) 1px, transparent 1px),
+                linear-gradient(rgba(255, 70, 85, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 0;
+        }
+
+        /* Animated Scanlines */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                transparent 50%,
+                rgba(255, 70, 85, 0.05) 50%
+            );
+            background-size: 100% 4px;
+            animation: scan 8s linear infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes scan {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(4px); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: glitchIn 1s ease;
+        }
+
+        .logo {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+
+        .logo-inner {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        /* Valorant V Logo SVG Style */
+        .v-logo {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            filter: drop-shadow(0 0 20px rgba(255, 70, 85, 0.8));
+        }
+
+        .v-shape {
+            position: absolute;
+            box-shadow: 
+                0 0 20px rgba(255, 70, 85, 0.8),
+                inset 0 0 20px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Left part of V */
+        .v-left {
+            width: 40px;
+            height: 140px;
+            left: 30px;
+            top: 20px;
+            transform: rotate(-15deg);
+            clip-path: polygon(0 0, 100% 0, 70% 100%, 10% 100%);
+            background: linear-gradient(165deg, 
+                #ff4655 0%, 
+                #ff1a2e 20%,
+                #1a1a1a 50%,
+                #ff1a2e 80%,
+                #ff4655 100%);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        /* Right part of V */
+        .v-right {
+            width: 40px;
+            height: 140px;
+            right: 30px;
+            top: 20px;
+            transform: rotate(15deg);
+            clip-path: polygon(30% 0, 100% 0, 90% 100%, 0 100%);
+            background: linear-gradient(195deg, 
+                #ff4655 0%, 
+                #ff1a2e 20%,
+                #1a1a1a 50%,
+                #ff1a2e 80%,
+                #ff4655 100%);
+            animation: shimmer 3s ease-in-out infinite reverse;
+        }
+
+        /* Center accent line */
+        .v-center {
+            width: 10px;
+            height: 55px;
+            left: 50%;
+            bottom: 15px;
+            transform: translateX(-50%);
+            background: linear-gradient(180deg, 
+                rgba(26, 26, 26, 0.8) 0%, 
+                #ff1a2e 50%,
+                #ff4655 100%);
+            box-shadow: 0 0 15px rgba(255, 70, 85, 0.9);
+        }
+
+        /* Decorative edges */
+        .v-left::before,
+        .v-right::before {
+            content: '';
+            position: absolute;
+            inset: 2px;
+            background: linear-gradient(180deg, 
+                rgba(0, 0, 0, 0.6) 0%,
+                transparent 30%,
+                transparent 70%,
+                rgba(255, 70, 85, 0.3) 100%);
+            clip-path: inherit;
+        }
+
+        .v-left::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(180deg, #ff4655 0%, #1a1a1a 50%, #ff4655 100%);
+            box-shadow: 0 0 10px #ff4655;
+        }
+
+        .v-right::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(180deg, #ff4655 0%, #1a1a1a 50%, #ff4655 100%);
+            box-shadow: 0 0 10px #ff4655;
+        }
+
+        @keyframes shimmer {
+            0%, 100% {
+                filter: brightness(1);
+            }
+            50% {
+                filter: brightness(1.3);
+            }
+        }
+
+        .logo-glow {
+            position: absolute;
+            inset: -20px;
+            background: radial-gradient(circle, 
+                rgba(255, 70, 85, 0.4) 0%, 
+                rgba(255, 26, 46, 0.2) 30%,
+                transparent 70%);
+            animation: pulse-glow 3s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% {
+                opacity: 0.6;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.1);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .title {
+            font-size: 56px;
+            font-weight: 900;
+            background: linear-gradient(90deg, #ff4655 0%, #fff 50%, #53a0fd 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            text-shadow: 0 0 30px rgba(255, 70, 85, 0.5);
+        }
+
+        .subtitle {
+            color: #a8b5c8;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .content {
+            display: none;
+            animation: fadeSlideIn 0.5s ease;
+        }
+
+        .content.active {
+            display: block;
+        }
+
+        .menu-buttons {
+            display: grid;
+            gap: 20px;
+        }
+
+        .menu-btn {
+            background: linear-gradient(135deg, rgba(15, 25, 35, 0.8) 0%, rgba(30, 40, 50, 0.8) 100%);
+            border: 2px solid #ff4655;
+            padding: 20px 30px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            backdrop-filter: blur(10px);
+        }
+
+        .menu-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 70, 85, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .menu-btn:hover::before {
+            left: 100%;
+        }
+
+        .menu-btn:hover {
+            transform: translateX(10px);
+            border-color: #53a0fd;
+            box-shadow: 0 0 30px rgba(255, 70, 85, 0.5), 0 0 60px rgba(83, 160, 253, 0.3);
+        }
+
+        .menu-btn span {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .icon {
+            font-size: 24px;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, rgba(15, 25, 35, 0.95) 0%, rgba(30, 40, 50, 0.95) 100%);
+            border: 2px solid #ff4655;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(15px);
+            animation: slideUp 0.5s ease;
+            position: relative;
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #ff4655, #53a0fd, #ff4655);
+            border-radius: 12px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .info-card:hover::before {
+            opacity: 0.5;
+        }
+
+        .info-card h2 {
+            color: #ff4655;
+            margin-bottom: 20px;
+            font-size: 28px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-bottom: 2px solid #ff4655;
+            padding-bottom: 15px;
+        }
+
+        .info-card h3 {
+            color: #53a0fd;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 20px;
+            text-transform: uppercase;
+        }
+
+        .info-card p, .info-card ul {
+            color: #a8b5c8;
+            line-height: 1.9;
+            margin-bottom: 15px;
+        }
+
+        .info-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .info-card li {
+            padding-left: 25px;
+            position: relative;
+            margin-bottom: 12px;
+        }
+
+        .info-card li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #ff4655;
+            font-weight: bold;
+        }
+
+        .agent-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .agent-item {
+            background: rgba(255, 70, 85, 0.1);
+            border: 1px solid #ff4655;
+            border-radius: 8px;
+            padding: 0;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .agent-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 70, 85, 0.4);
+            border-color: #53a0fd;
+        }
+
+        .agent-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 2px solid #ff4655;
+        }
+
+        .agent-info {
+            padding: 15px;
+        }
+
+        .agent-name {
+            font-weight: bold;
+            color: #ff4655;
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+
+        .agent-role {
+            color: #53a0fd;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .agent-desc {
+            color: #a8b5c8;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .weapon-category {
+            background: rgba(83, 160, 253, 0.1);
+            border: 1px solid #53a0fd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .weapon-category h3 {
+            color: #53a0fd;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        .weapon-list {
+            display: grid;
+            gap: 10px;
+        }
+
+        .weapon-item {
+            background: rgba(15, 25, 35, 0.6);
+            padding: 0;
+            border-radius: 6px;
+            border-left: 3px solid #ff4655;
+            color: #a8b5c8;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .weapon-image {
+            width: 120px;
+            height: 60px;
+            object-fit: contain;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 5px;
+        }
+
+        .weapon-info {
+            flex: 1;
+            padding: 12px 12px 12px 0;
+        }
+
+        .back-btn {
+            background: linear-gradient(135deg, #ff4655 0%, #bd3944 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 30px auto 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .back-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 70, 85, 0.6);
+        }
+
+        @keyframes glitchIn {
+            0% {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .patch-note {
+            background: rgba(255, 70, 85, 0.1);
+            border-left: 4px solid #ff4655;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        .patch-version {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff4655;
+            margin-bottom: 10px;
+        }
+
+        .patch-date {
+            color: #53a0fd;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .patch-content {
+            color: #a8b5c8;
+            line-height: 1.8;
+        }
+
+        .map-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .map-item {
+            background: rgba(255, 70, 85, 0.1);
+            border: 2px solid #ff4655;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .map-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 70, 85, 0.5);
+            border-color: #53a0fd;
+        }
+
+        .map-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .map-info {
+            padding: 15px;
+        }
+
+        .map-name {
+            font-size: 22px;
+            font-weight: bold;
+            color: #ff4655;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .map-location {
+            color: #53a0fd;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .map-desc {
+            color: #a8b5c8;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .rotation-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #53a0fd 0%, #3d7bc7 100%);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .rotation-info {
+            background: rgba(83, 160, 253, 0.1);
+            border: 2px solid #53a0fd;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .rotation-info h3 {
+            color: #53a0fd;
+            font-size: 20px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .rotation-info p {
+            color: #a8b5c8;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <div class="logo-inner">
+                    <div class="v-logo">
+                        <div class="v-shape v-left"></div>
+                        <div class="v-shape v-right"></div>
+                        <div class="v-shape v-center"></div>
+                    </div>
+                    <div class="logo-glow"></div>
+                </div>
+            </div>
+            <h1 class="title">VALORANT</h1>
+            <p class="subtitle">Defy The Limits</p>
+        </div>
+
+        <!-- Halaman Utama -->
+        <div id="home" class="content active">
+            <div class="menu-buttons">
+                <button class="menu-btn" onclick="showPage('patch')">
+                    <span><span class="icon">🔄</span> Update Patch Notes</span>
+                </button>
+                <button class="menu-btn" onclick="showPage('about')">
+                    <span><span class="icon">ℹ️</span> About Valorant</span>
+                </button>
+                <button class="menu-btn" onclick="showPage('agents')">
+                    <span><span class="icon">👤</span> Agents Abilities</span>
+                </button>
+                <button class="menu-btn" onclick="showPage('weapons')">
+                    <span><span class="icon">🔫</span> Weapons and Armory</span>
+                </button>
+                <button class="menu-btn" onclick="showPage('maps')">
+                    <span><span class="icon">🗺️</span> Maps and Map Rotation</span>
+                </button>
+                <button class="menu-btn" onclick="window.open('https://valorantesports.com/id-ID/', '_blank')">
+                    <span><span class="icon">🏆</span> Valorant E-Sports (VCT Pacific)</span>
+                </button>
+                <button class="menu-btn" onclick="window.open('https://playvalorant.com/id-id/', '_blank')">
+                    <span><span class="icon">⬇️</span> Download and Play VALORANT</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Halaman Patch Notes -->
+        <div id="patch" class="content">
+            <div class="info-card">
+                <h2>Update Patch Notes</h2>
+                
+                <div class="patch-note">
+                    <div class="patch-version">Patch 9.08</div>
+                    <div class="patch-date">8 Oktober 2025</div>
+                    <div class="patch-content">
+                        <strong>Agent Updates:</strong><br>
+                        • Gekko: Dizzy duration reduced<br>
+                        • Clove: Health decay adjusted<br><br>
+                        <strong>Map Changes:</strong><br>
+                        • Sunset: Mid optimization<br>
+                        • Haven: Lighting improvements
+                    </div>
+                </div>
+
+                <div class="patch-note">
+                    <div class="patch-version">Patch 9.07</div>
+                    <div class="patch-date">24 September 2025</div>
+                    <div class="patch-content">
+                        <strong>Weapon Balancing:</strong><br>
+                        • Vandal: Recoil pattern refined<br>
+                        • Phantom: Damage falloff adjusted<br><br>
+                        <strong>Performance:</strong><br>
+                        • FPS optimization improvements<br>
+                        • Server stability enhanced
+                    </div>
+                </div>
+
+                <div class="patch-note">
+                    <div class="patch-version">Patch 9.06</div>
+                    <div class="patch-date">10 September 2025</div>
+                    <div class="patch-content">
+                        <strong>New Features:</strong><br>
+                        • Premier Season 5 launched<br>
+                        • New battle pass content<br><br>
+                        <strong>Bug Fixes:</strong><br>
+                        • Various ability interactions fixed<br>
+                        • UI improvements
+                    </div>
+                </div>
+            </div>
+            <button class="back-btn" onclick="showPage('home')">← Back</button>
+        </div>
+
+        <!-- Halaman About -->
+        <div id="about" class="content">
+            <div class="info-card">
+                <h2>About Valorant</h2>
+                <p>VALORANT adalah game tembak-menembak taktis 5v5 berbasis karakter yang dikembangkan oleh Riot Games. Setiap pertandingan adalah pertempuran berbasis kemampuan untuk menanam atau menjinakkan Spike dalam mode permainan terbaik dari 24 ronde.</p>
+                
+                <h3>Gameplay</h3>
+                <p>Permainan ini menggabungkan elemen taktis dari game FPS kompetitif dengan kemampuan unik dari setiap Agent. Setiap tim terdiri dari 5 pemain yang harus bekerja sama untuk mencapai objektif.</p>
+                
+                <h3>Fitur Utama</h3>
+                <ul>
+                    <li>20+ Agent dengan kemampuan unik</li>
+                    <li>Mode permainan kompetitif dengan sistem ranking</li>
+                    <li>Berbagai macam senjata dan ekonomi in-game</li>
+                    <li>Map yang dirancang secara strategis</li>
+                    <li>Sistem anti-cheat Vanguard</li>
+                    <li>Dukungan esports global</li>
+                </ul>
+
+                <h3>Mode Permainan</h3>
+                <ul>
+                    <li><strong>Unrated:</strong> Mode standar 5v5</li>
+                    <li><strong>Competitive:</strong> Mode ranked dengan sistem rating</li>
+                    <li><strong>Spike Rush:</strong> Mode cepat dengan mekanik khusus</li>
+                    <li><strong>Deathmatch:</strong> Mode free-for-all</li>
+                    <li><strong>Premier:</strong> Mode tim kompetitif</li>
+                </ul>
+            </div>
+            <button class="back-btn" onclick="showPage('home')">← Back</button>
+        </div>
+
+        <!-- Halaman Agents -->
+        <div id="agents" class="content">
+            <div class="info-card">
+                <h2>Agents Abilities</h2>
+                <p>Setiap Agent memiliki kemampuan unik yang dapat mengubah jalannya pertandingan. Berikut adalah beberapa Agent populer:</p>
+                
+                <div class="agent-grid">
+                    <div class="agent-item">
+                        <img src="https://images.contentstack.io/v3/assets/bltb6530b271fddd0b1/blt1f983b52017438e9/5eb7cdc6ee7efe28ad23eae0/V_AGENTS_587x900_Jett.png" alt="Jett" class="agent-image">
+                        <div class="agent-info">
+                            <div class="agent-name">Jett</div>
+                            <div class="agent-role">Duelist</div>
+                            <div class="agent-desc">Agent dengan mobilitas tinggi yang dapat dash dan glide di udara.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="agent-item">
+                        <img src="https://images.contentstack.io/v3/assets/bltb6530b271fddd0b1/bltceaa8d0211f6b596/5eb7cdc658c5215a2dcdcee6/V_AGENTS_587x900_Sage.png" alt="Sage" class="agent-image">
+                        <div class="agent-info">
+                            <div class="agent-name">Sage</div>
+                            <div class="agent-role">Sentinel</div>
+                            <div class="agent-desc">Support healer yang dapat membuat wall dan resurrect teammate.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="agent-item">
+                        <img src="https://images.contentstack.io/v3/assets/bltb6530b271fddd0b1/bltedaa6y89e6978378/5eb7cdc641210d28c02070e0/V_AGENTS_587x900_Phoenix.png" alt="Phoenix" class="agent-image">
+                        <div class="agent-info">
+                            <div class="agent-name">Phoenix</div>
+                            <div class="agent-role">Duelist</div>
+                            <div class="agent-desc">Agent dengan kemampuan api yang dapat self-heal dan respawn.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="agent-item">
+                        <img src="https://images.contentstack.io/v3/assets/bltb6530b271fddd0b1/bltc9ff63262ab6bc07/5eb7cdc63a40bf28a57a7514/V_AGENTS_587x900_Sova.png" alt="Sova" class="agent-image">
+                        <div class="agent-info">
+                            <div class="agent-name">Sova</div>
+                            <div class="agent-role">Initiator</div>
+                            <div class="agent-desc">Recon specialist dengan drone dan shock dart untuk intel gathering.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="agent-item">
+                        <img src="https://images.contentstack.io/v3/assets/bltb6530b271fddd0b1/blt1d4f7a53bf7de021/5eb7cdc6ee7efe28ad23eade/V_AGENTS_587x900_Omen.png" alt="Omen" class="agent-image">
+                        <div class="agent-info">
+                            <div class="agent-name">Omen</div>
+                            <div class="agent-role">Controller</div>
+                            <div class="agent-desc">Teleporter yang dapat deploy smoke dan blind musuh.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="agent-item">
+                        <img src="https://images.contentstack.io/v3/assets/bltb6530b271fddd0b1/bltf8b1f9cc7920a369/5f21fe4da2e9a13772230367/V_AGENTS_587x900_Reyna.png" alt="Reyna" class="agent-image">
+                        <div class="agent-info">
+                            <div class="agent-name">Reyna</div>
+                            <div class="agent-role">Duelist</div>
+                            <div class="agent-desc">Fragger yang mendapat buff dari kill dan dapat dismiss atau heal.</div>
+                        </div>
+                    </div>
+
+                    <div class="agent-item">
+                        <img src="https://images.contentstack.io/v3/assets/bltb6530b271fddd0b1/blt8a627916fe96811f/65fa7bd291ab3e11c91b59e7/Gekko_VisualV2.png" alt="Gekko" class="agent-image">
+                        <div class="agent-info">
+                            <div class="agent-name">Gekko</div>
+                            <div class="agent-role">Initiator</div>
+                            <div class="agent-desc">Commander creatures yang dapat flash, stun, dan plant/defuse spike.</div>
+                        </div>
+                    </div>
+
+                    <div class="agent-item">
+                        <img src="https://images.contentstack.io/v3/assets/bltb6530b271fddd0b1/blt54703117e92e8f01/65fa7d1b1dc23a6c47093ac0/Clove_Key.png" alt="Clove" class="agent-image">
+                        <div class="agent-info">
+                            <div class="agent-name">Clove</div>
+                            <div class="agent-role">Controller</div>
+                            <div class="agent-desc">Controller immortal yang dapat revive diri setelah mendapat kill.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Role Categories</h3>
+                <ul>
+                    <li><strong>Duelist:</strong> Entry fragger yang fokus pada duel dan kill</li>
+                    <li><strong>Controller:</strong> Mengontrol map dengan smoke dan area denial</li>
+                    <li><strong>Initiator:</strong> Membuka site dengan flash dan intel</li>
+                    <li><strong>Sentinel:</strong> Defender yang menjaga area dan support tim</li>
+                </ul>
+            </div>
+            <button class="back-btn" onclick="showPage('home')">← Back</button>
+        </div>
+
+        <!-- Halaman Weapons -->
+        <div id="weapons" class="content">
+            <div class="info-card">
+                <h2>Weapons and Armory</h2>
+                
+                <div class="weapon-category">
+                    <h3>Rifles</h3>
+                    <div class="weapon-list">
+                        <div class="weapon-item">
+                            <img src="https://media.valorant-api.com/weapons/9c82e19d-4575-0200-1a81-3eacf00cf872/displayicon.png" alt="Vandal" class="weapon-image">
+                            <div class="weapon-info"><strong>Vandal</strong> - 2900 Credits | AK-style rifle, 1-tap headshot</div>
+                        </div>
+                        <div class="weapon-item">
+                            <img src="https://media.valorant-api.com/weapons/ee8e8d15-496b-07ac-e5f6-8fae5d4c7b1a/displayicon.png" alt="Phantom" class="weapon-image">
+                            <div class="weapon-info"><strong>Phantom</strong> - 2900 Credits | M4-style rifle, suppressed</div>
+                        </div>
+                        <div class="weapon-item">
+                            <img src="https://media.valorant-api.com/weapons/4ade7faa-4cf1-8376-95ef-39884480959b/displayicon.png" alt="Guardian" class="weapon-image">
+                            <div class="weapon-info"><strong>Guardian</strong> - 2250 Credits | Semi-auto rifle</div>
+                        </div>
+                        <div class="weapon-item">
+                            <img src="https://media.valorant-api.com/weapons/ae3de142-4d85-2547-dd26-4e90bed35cf7/displayicon.png" alt="Bulldog" class="weapon-image">
+                            <div class="weapon-info"><strong>Bulldog</strong> - 2050 Credits | Budget rifle dengan burst mode</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="weapon-category">
+                    <h3>SMGs</h3>
+                    <div class="weapon-list">
+                        <div class="weapon-item">
+                            <img src="https://media.valorant-api.com/weapons/462080d1-4035-2937-7c09-27aa2a5c27a7/displayicon.png" alt="Spectre" class="weapon-image">
+                            <div class="weapon-info"><strong>Spectre</strong> - 1600 Credits | Run & gun SMG</div>
+                        </div>
+                        <div class="weapon-item">
+                            <img src="https://media.valorant-api.com/weapons/f7e1b454-4ad4-1063-ec0a-159e56b58941/displayicon.png" alt="Stinger" class="weapon-image">
+                            <div class="weapon-info"><strong>Stinger</strong> - 950 Credits | Budget SMG</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="weapon-category">
+                    <h3>Sniper Rifles</h3>
+                    <div class="weapon-list">
+                        <div class="weapon-item">
+                            <img src="https://media.valorant-api.com/weapons/a03b24d3-4319-996d-0f8c-94bbfba1dfc7/displayicon.png" alt="Operator" class="weapon-image">
+                            <div class="weapon-info"><strong>Operator</strong> - 4700 Credits | AWP-style, 1-shot kill</div>
+                        </div>
+                        <div class="weapon-item">
+                            <img src="https://media.valorant-api.com/weapons/c4883e50-4494-202c-3ec3-6b8a9284f00b/displayicon.png" alt="Marshal" class="weapon-image">
+                            <div class="weapon-info"><strong>Marshal</strong> - 950 Credits | Light sniper</div>
+                        </div>
+                        <div class="weapon-item">
+                            <img src="https://media.valorant-api.com/weapons/5f0aaf7a-4289-3998-d5ff-eb9a5cf7ef5c/displayicon.png" alt="Outlaw" class="weapon-image">
+                            <div class="weapon-info"><strong>Outlaw</strong> - 2400 Credits | Medium sniper</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="weapon-category">
+                    <h3>Shotguns</h3>
+                    <div class="weapon-list">
+                        <div class="weapon-item">
+                            <img src="https://media.valorant-api.com/weapons/ec845bf4-4f79-ddda-a3da-0db3774b2794/displayicon.png" alt="Judge" class="weapon-image">
+                            <div class="weapon-info"><strong>Judge</strong> - 1850 Credits | Auto shotgun</div>
+                        </div>
+                        <div class="weapon-item">
+                            <img src="https://media.valorant-api.com/weapons/910be174-449b-c412-ab22-d0873436b21b/displayicon.png" alt="Bucky" class="weapon-image">
+                            <div class="weapon-info"><strong>Bucky</strong> - 850 Credits | Pump shotgun</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="weapon-category">
+                    <h3>Sidearms</h3>
+                    <div class="weapon-list">
+                        <div class="weapon-item">
+                            <img src="https://media.valorant-api.com/weapons/1baa85b4-4c70-1284-64bb-6481dfc3bb4e/displayicon.png" alt="Ghost" class="weapon-image">
+                            <div class="weapon-info"><strong>Ghost</strong> - 500 Credits | Suppressed pistol</div>
+                        </div>
+                        <div class="weapon-item">
+                            <img src="https://media.valorant-api.com/weapons/e336c6b8-418d-9340-d77f-7a9e4cfe0702/displayicon.png" alt="Sheriff" class="weapon-image">
+                            <div class="weapon-info"><strong>Sheriff</strong> - 800 Credits | Deagle-style, 1-tap potential</div>
+                        </div>
+                        <div class="weapon-item">
+                            <img src="https://media.valorant-api.com/weapons/29a0cfab-485b-f5d5-779a-b59f85e204a8/displayicon.png" alt="Classic" class="weapon-image">
+                            <div class="weapon-info"><strong>Classic</strong> - FREE | Starting pistol</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Armor</h3>
+                <ul>
+                    <li><strong>Light Shield:</strong> 400 Credits - 25 armor points</li>
+                    <li><strong>Heavy Shield:</strong> 1000 Credits - 50 armor points</li>
+                </ul>
+            </div>
+            <button class="back-btn" onclick="showPage('home')">← Back</button>
+        </div>
+
+        <!-- Halaman Maps -->
+        <div id="maps" class="content">
+            <div class="info-card">
+                <h2>Maps and Map Rotation</h2>
+                
+                <div class="rotation-info">
+                    <h3>🔄 Current Competitive Rotation</h3>
+                    <p>Map rotation dalam VALORANT berubah secara berkala untuk menjaga kesegaran gameplay dan keseimbangan kompetitif. Rotasi saat ini mencakup 7 map dalam pool kompetitif.</p>
+                    <p><strong>Update Terakhir:</strong> Episode 9 Act 2 (Oktober 2025)</p>
+                </div>
+
+                <div class="map-grid">
+                    <div class="map-item">
+                        <img src="https://images.contentstack.io/v3/assets/bltb6530b271fddd0b1/blt29d7c5f6e2cd2afa/5ecad82d7391030a4598e83a/Bind-Map.jpg" alt="Bind" class="map-image">
+                        <div class="map-info">
+                            <div class="map-name">Bind</div>
+                            <div class="map-location">📍 Morocco</div>
+                            <div class="map-desc">Map dengan 2 teleporter unik yang menghubungkan berbagai area. Tidak memiliki mid area tradisional.</div>
+                            <span class="rotation-badge">✓ In Rotation</span>
+                        </div>
+                    </div>
+
+                    <div class="map-item">
+                        <img src="https://images.contentstack.io/v3/assets/bltb6530b271fddd0b1/blt7cb8a5f0e7cb6d36/5ecad8422dc72e08a8c17d67/Haven-Map.jpg" alt="Haven" class="map-image">
+                        <div class="map-info">
+                            <div class="map-name">Haven</div>
+                            <div class="map-location">📍 Bhutan</div>
+                            <div class="map-desc">Map unik dengan 3 site (A, B, C). Memberikan banyak opsi strategis untuk attacker dan defender.</div>
+                            <span class="rotation-badge">✓ In Rotation</span>
+                        </div>
+                    </div>
+
+                    <div class="map-item">
+                        <img src="https://images.contentstack.io/v3/assets/bltb6530b271fddd0b1/blt7b5e6f2e0e11f1aa/5ecad84f9f8f5e0b8d0a6d2e/Ascent-Map.jpg" alt="Ascent" class="map-image">
+                        <div class="map-info">
+                            <div class="map-name">Ascent</div>
+                            <div class="map-location">📍 Venice, Italy</div>
+                            <div class="map-desc">Map klasik dengan mid area terbuka dan pintu-pintu yang dapat diaktifkan secara mekanis.</div>
+                            <span class="rotation-badge">✓ In Rotation</span>
+                        </div>
+                    </div>
+
+                    <div class="map-item">
+                        <img src="https://images.contentstack.io/v3/assets/bltb6530b271fddd0b1/blt18251dcb6ce4ce22/5f1f3fef6d50e427eb9ef4d9/Split-Map.jpg" alt="Split" class="map-image">
+                        <div class="map-info">
+                            <div class="map-name">Split</div>
+                            <div class="map-location">📍 Tokyo, Japan</div>
+                            <div class="map-desc">Map dengan elevasi tinggi dan banyak rope untuk rotasi vertikal. Fokus pada kontrol mid.</div>
+                            <span class="rotation-badge">✓ In Rotation</span>
+                        </div>
+                    </div>
+
+                    <div class="map-item">
+                        <img src="https://images.contentstack.io/v3/assets/bltb6530b271fddd0b1/bltdbe764f35f30c5c5/5f7e14b92bb3f644de32bf17/Icebox-Map.jpg" alt="Icebox" class="map-image">
+                        <div class="map-info">
+                            <div class="map-name">Icebox</div>
+                            <div class="map-location">📍 Bennett Island, Russia</div>
+                            <div class="map-desc">Map vertikal dengan banyak elevation dan zipline. Membutuhkan kontrol vertikal yang baik.</div>
+                            <span class="rotation-badge">✓ In Rotation</span>
+                        </div>
+                    </div>
+
+                    <div class="map-item">
+                        <img src="https://images.contentstack.io/v3/assets/bltb6530b271fddd0b1/blt6276a4c87d7fd3e7/60ec7a8c2bb3f674077bd681/Breeze-Map.jpg" alt="Breeze" class="map-image">
+                        <div class="map-info">
+                            <div class="map-name">Breeze</div>
+                            <div class="map-location">📍 Caribbean Islands</div>
+                            <div class="map-desc">Map terbuka dengan sightline panjang. Sangat cocok untuk operator dan long-range engagement.</div>
+                            <span class="rotation-badge">✓ In Rotation</span>
+                        </div>
+                    </div>
+
+                    <div class="map-item">
+                        <img src="https://images.contentstack.io/v3/assets/bltb6530b271fddd0b1/blt1439d8e9092bbf91/632409e6cfc6a65d3f52cc41/Valorant_Pearl_Map.jpg" alt="Pearl" class="map-image">
+                        <div class="map-info">
+                            <div class="map-name">Pearl</div>
+                            <div class="map-location">📍 Lisbon, Portugal</div>
+                            <div class="map-desc">Map bawah air tanpa mekanik khusus seperti teleporter atau rope. Fokus pada gameplay fundamental.</div>
+                            <span class="rotation-badge">✓ In Rotation</span>
+                        </div>
+                    </div>
+
+                    <div class="map-item">
+                        <img src="https://images.contentstack.io/v3/assets/bltb6530b271fddd0b1/blt38ba49a87b74c023/64e0af7b4c48dd31dc7e120d/VALORANT_Sunset_KeyArt_5120x2880.jpg" alt="Sunset" class="map-image">
+                        <div class="map-info">
+                            <div class="map-name">Sunset</div>
+                            <div class="map-location">📍 Los Angeles, USA</div>
+                            <div class="map-desc">Map dengan tema Los Angeles yang memiliki mekanik door dan fokus pada map control.</div>
+                            <span class="rotation-badge">✓ In Rotation</span>
+                        </div>
+                    </div>
+
+                    <div class="map-item">
+                        <img src="https://images.contentstack.io/v3/assets/bltb6530b271fddd0b1/blt5a3bfb4df7c15ea2/65e1f5dca8c5d67d39c90158/VALORANT_Lotus_KeyArt.jpg" alt="Lotus" class="map-image">
+                        <div class="map-info">
+                            <div class="map-name">Lotus</div>
+                            <div class="map-location">📍 India</div>
+                            <div class="map-desc">Map dengan 3 site dan rotating door mechanics yang dapat mengubah akses ke berbagai area.</div>
+                            <span class="rotation-badge">✓ In Rotation</span>
+                        </div>
+                    </div>
+
+                    <div class="map-item">
+                        <img src="https://images.contentstack.io/v3/assets/bltb6530b271fddd0b1/blt4d87c81cfd93b8d7/66a8b8a7a1b6fa44dd11b7d5/Abyss_KeyArt.jpg" alt="Abyss" class="map-image">
+                        <div class="map-info">
+                            <div class="map-name">Abyss</div>
+                            <div class="map-location">📍 Unknown Location</div>
+                            <div class="map-desc">Map terbaru dengan design unik tanpa barrier tepi. Player bisa jatuh dari map!</div>
+                            <span class="rotation-badge">✓ In Rotation</span>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 30px;">Map Rotation System</h3>
+                <ul>
+                    <li><strong>Competitive Pool:</strong> 7 map aktif dalam ranked/competitive</li>
+                    <li><strong>Rotation Frequency:</strong> Map rotation berubah setiap Episode atau Act baru</li>
+                    <li><strong>Unrated & Other Modes:</strong> Semua map tersedia di mode unrated dan custom</li>
+                    <li><strong>Map Bans:</strong> Beberapa map dapat di-remove sementara untuk rework atau balancing</li>
+                </ul>
+            </div>
+            <button class="back-btn" onclick="showPage('home')">← Back</button>
+        </div>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.content');
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
